@@ -47,6 +47,7 @@ docker compose up --build -d
 This repo includes a minimal local k8s deployment in `k8s/local-self-hosted.yaml` (frontend, backend, ingestion-service, postgres, zookeeper, kafka).
 
 ### Prerequisites
+
 - A local cluster (`minikube`, `k3d`, or `kind`)
 - `kubectl`
 - Docker images built locally:
@@ -84,8 +85,9 @@ kubectl -n llm-logger port-forward svc/frontend 3002:3002
 ```
 
 Open:
-- Frontend: http://localhost:3002
-- Backend health: http://localhost:8080/health
+
+- Frontend: [http://localhost:3002](http://localhost:3002)
+- Backend health: [http://localhost:8080/health](http://localhost:8080/health)
 
 ### Verify pods
 
@@ -122,8 +124,8 @@ docker compose down -v && docker compose up --build -d
 | `anthropic`                 | `ANTHROPIC_API_KEY`, `OPENAI_MODEL=claude-3-5-haiku-20241022`                                           |
 | `gemini`                    | `GEMINI_API_KEY`, `OPENAI_MODEL=gemini-2.0-flash`                                                       |
 
-`MAX_OUTPUT_TOKENS` applies across adapters (default `256`) and is recommended to control latency/cost.
 
+`MAX_OUTPUT_TOKENS` applies across adapters (default `256`) and is recommended to control latency/cost.
 
 ## UI routes
 
@@ -145,8 +147,8 @@ docker compose down -v && docker compose up --build -d
 | GET      | `/api/conversations/{id}/messages`                      |
 | POST     | `/api/conversations/{id}/chat`                          |
 | POST     | `/api/conversations/{id}/chat/stream`                   |
-| POST     | `/api/conversations/{id}/cancel`                          |
-| POST     | `/api/conversations/{id}/resume`                          |
+| POST     | `/api/conversations/{id}/cancel`                        |
+| POST     | `/api/conversations/{id}/resume`                        |
 | GET      | `/api/inference-logs?sessionId=&conversationId=&limit=` |
 | GET      | `/metrics`                                              |
 
@@ -211,6 +213,3 @@ go test ./...
 
 Covers PII redaction, ingestion validation, provider selection, and chat-service HTTP handlers (mocked store + LLM).
 
-## Submission
-
-Send to `work@ollive.ai`: repo URL, `ARCHITECTURE_NOTES.md`, demo link/screenshots.
